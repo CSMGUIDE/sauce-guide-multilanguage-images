@@ -1,0 +1,2 @@
+# sauce-guide-multilanguage-images
+
