@@ -119,3 +119,4 @@ https://purge.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<�
 | 페이지 | 영어 | 일본어 | 숨김 | 완료일 |
 |---|---|---|---|---|
 | product-management | 17 | 17 | 10 | 2026-11-28 |
+| excel-password | 5 | 5 | - | 2026-12-02 |
