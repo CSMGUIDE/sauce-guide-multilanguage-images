@@ -121,3 +121,4 @@ https://purge.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<íŽ
 | product-management | 17 | 17 | 10 | 2026-11-28 |
 | excel-password | 5 | 5 | - | 2026-12-02 |
 | live-prep-store-info | 4 | 4 | - | 2026-12-03 |
+| live-prep-category | 2 | 2 | - | 2026-12-03 |
