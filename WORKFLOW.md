@@ -123,3 +123,4 @@ https://purge.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<íŽ
 | live-prep-store-info | 4 | 4 | - | 2026-12-03 |
 | live-prep-category | 2 | 2 | - | 2026-12-03 |
 | live-scheduling | 3 | 3 | - | 2026-12-03 |
+| live-scheduling-media | 7 | 7 | - | 2026-12-03 |
