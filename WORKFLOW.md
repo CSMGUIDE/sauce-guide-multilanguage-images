@@ -57,7 +57,7 @@ https://cdn.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<페�
 3. 한글 데이터를 영어로 바꾸는 스크립트 실행 (1번 규칙의 표)
 4. **일반 페이지**: 페이지 최소 폭이 1440px라 가로 스크롤 가능
    - `scrollTo(232, 0)`, `scrollTo(655, 0)`, `scrollTo(232, 700)`, `scrollTo(655, 700)` 4장 → 가로 1208 기준으로 이어 붙이기
-   - 표가 잘리면 `[class*=Layout_layout]`의 `minWidth`를 1520px로 넓힘
+   - 표가 잘리면 `[class*=Layout_layout]`의 `minWidth`를 1520px로 넓힘 (예정된 라이브 목록처럼 열이 많으면 2064~2080px로 넓히고 가로 3장으로 캡처)
 5. **모달(등록·상세 창)**: 화면에 고정된 창이라 스크롤 대신 이동
    - `.mantine-Modal-content`를 폭 1320px·높이 제한 없음으로 펼치고, 바깥 틀에 `transform: translate(-x, -y)`를 줘서 (0,0)·(560,0)·(0,100)·(560,100) 등으로 나눠 캡처
 6. 캡처는 `zoom` 동작으로 (0,0)~(785,845) 영역을 찍으면 원본 해상도 PNG로 저장됨. **scale 옵션은 넣지 않기**(작아짐)
@@ -122,3 +122,4 @@ https://purge.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<�
 | excel-password | 5 | 5 | - | 2026-12-02 |
 | live-prep-store-info | 4 | 4 | - | 2026-12-03 |
 | live-prep-category | 2 | 2 | - | 2026-12-03 |
+| live-scheduling | 3 | 3 | - | 2026-12-03 |
