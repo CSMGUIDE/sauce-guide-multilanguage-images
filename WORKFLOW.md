@@ -28,6 +28,7 @@ https://cdn.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<페�
 ## 1. 지켜야 할 규칙
 
 - **스테이지 어드민만** 사용: `https://stage.admin.sauce.im` (운영 어드민 X)
+  - 스테이지 화면이 원본(운영 기준)과 다르면 멈추고 담당자에게 알린 뒤, 담당자가 정하면 운영 테스트 계정으로 진행 (저장·등록 금지 동일)
 - 스테이지에서도 **저장·등록·삭제·업로드 버튼은 절대 누르지 않음.** 입력 화면은 열기만 하고, 닫을 때는 취소/닫기/ESC
 - 체크박스 선택, 드롭다운 선택, 라디오 선택처럼 **저장 전 화면 상태**만 바꿔서 캡처
 - 로그인은 담당자가 직접 (Claude는 비밀번호 입력 안 함)
@@ -63,6 +64,8 @@ https://cdn.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<페�
 6. 캡처는 `zoom` 동작으로 (0,0)~(785,845) 영역을 찍으면 원본 해상도 PNG로 저장됨. **scale 옵션은 넣지 않기**(작아짐)
 7. 캡처 전에 마우스를 빈 곳으로 옮기기 (행 hover 색, 툴팁 방지)
 8. 강조할 요소 위치는 스크립트로 `getBoundingClientRect()` + 스크롤 값으로 계산해 기록
+9. 스크롤·이동 후 캡처가 이전 화면으로 찍히면: 화면 크기를 801→800으로 한 번 바꾼 뒤 캡처 (다시 그려짐)
+10. 미리보기 카드처럼 따라오는(sticky) 요소는 `position:static`으로 고정한 뒤 나눠 캡처
 
 ### 2-3. 강조 효과 넣기
 `_assets/lib.py` 사용 (Python + Pillow, 폰트 Inter / 일본어는 Noto Sans CJK JP)
@@ -124,3 +127,4 @@ https://purge.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<�
 | live-prep-category | 2 | 2 | - | 2026-12-03 |
 | live-scheduling | 3 | 3 | - | 2026-12-03 |
 | live-scheduling-media | 7 | 7 | - | 2026-12-03 |
+| live-scheduling-player (1~5번만, 6~15 진행 예정) | 5 | 5 | - | 2026-12-03 |
