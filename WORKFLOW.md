@@ -61,7 +61,8 @@ https://cdn.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<페�
    - 표가 잘리면 `[class*=Layout_layout]`의 `minWidth`를 1520px로 넓힘 (예정된 라이브 목록처럼 열이 많으면 2064~2080px로 넓히고 가로 3장으로 캡처)
 5. **모달(등록·상세 창)**: 화면에 고정된 창이라 스크롤 대신 이동
    - `.mantine-Modal-content`를 폭 1320px·높이 제한 없음으로 펼치고, 바깥 틀에 `transform: translate(-x, -y)`를 줘서 (0,0)·(560,0)·(0,100)·(560,100) 등으로 나눠 캡처
-6. 캡처는 `zoom` 동작으로 (0,0)~(785,845) 영역을 찍으면 원본 해상도 PNG로 저장됨. **scale 옵션은 넣지 않기**(작아짐)
+6. 캡처는 `zoom` 동작으로 (0,0)~(785,845) 영역을 찍으면 원본 해상도 PNG로 저장됨. **scale 옵션은 넣지 않기**(저장 파일 자체가 작아져서 다시 찍어야 함. 확인용으로만 볼 때도 캡처용과 섞지 않기)
+   - 나눠 찍을 때 이동 값이 845를 넘으면 사이가 비므로, 세로 이동은 845 이하 간격으로
 7. 캡처 전에 마우스를 빈 곳으로 옮기기 (행 hover 색, 툴팁 방지)
 8. 강조할 요소 위치는 스크립트로 `getBoundingClientRect()` + 스크롤 값으로 계산해 기록
 9. 스크롤·이동 후 캡처가 이전 화면으로 찍히면: 화면 크기를 801→800으로 한 번 바꾼 뒤 캡처 (다시 그려짐)
@@ -127,4 +128,4 @@ https://purge.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<�
 | live-prep-category | 2 | 2 | - | 2026-12-03 |
 | live-scheduling | 3 | 3 | - | 2026-12-03 |
 | live-scheduling-media | 7 | 7 | - | 2026-12-03 |
-| live-scheduling-player (1~5번만, 6~15 진행 예정) | 5 | 5 | - | 2026-12-03 |
+| live-scheduling-player (1~10번, 11~15 진행 예정) | 10 | 10 | - | 2026-12-04 |
