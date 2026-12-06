@@ -110,6 +110,11 @@ syncRepoImages('<페이지>', [숨길 번호들]);   // 예: syncRepoImages('pro
 - `hide` 번호가 숨겨졌는지
 - 한국어로 돌아가면 원본으로 복원되는지
 
+### 합성형 팁 (live-scheduling-operations에서 정리)
+- 원본은 가이드 페이지에서 화면 고정 요소(빠른 이동·언어 버튼)를 숨기고, 원본 이미지를 0.5배로 띄워 785×845 단위로 나눠 캡처 → 이어 붙여 1520px 폭으로 작업
+- 한글 글자는 배경색으로 지우고 다시 쓰기(영어 Inter / 일본어 Noto Sans CJK JP). 사진 위 글자는 좌우 색을 이어 그리는 방식으로 지움
+- 한글이 많은 부수 화면(라이브콘솔 채팅 등)은 설명 대상 영역만 남기고 블러 처리, 이미지 속 한글 썸네일은 같은 이미지 안의 글자 없는 사진으로 교체
+
 ---
 
 ## 3. 이미지를 고칠 때
@@ -129,4 +134,4 @@ https://purge.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<�
 | live-scheduling | 3 | 3 | - | 2026-12-03 |
 | live-scheduling-media | 7 | 7 | - | 2026-12-03 |
 | live-scheduling-player (1~10번, 11~15 진행 예정) | 10 | 10 | - | 2026-12-04 |
-| live-scheduling-operations (1·3~9·11~20·24·25번, 2·10·21~23번(플레이어·라이브콘솔 합성형) 진행 예정) | 20 | 20 | - | 2026-12-06 |
+| live-scheduling-operations (21번=2번 같은 이미지, 23번은 라이브콘솔 블러 처리) | 25 | 25 | - | 2026-12-06 |
