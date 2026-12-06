@@ -129,4 +129,4 @@ https://purge.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<�
 | live-scheduling | 3 | 3 | - | 2026-12-03 |
 | live-scheduling-media | 7 | 7 | - | 2026-12-03 |
 | live-scheduling-player (1~10번, 11~15 진행 예정) | 10 | 10 | - | 2026-12-04 |
-| live-scheduling-operations (1·3·4·5번, 2번·6~25번 진행 예정) | 4 | 4 | - | 2026-12-04 |
+| live-scheduling-operations (1·3~9번, 2·10번(플레이어 합성형)·11~25번 진행 예정) | 8 | 8 | - | 2026-12-06 |
