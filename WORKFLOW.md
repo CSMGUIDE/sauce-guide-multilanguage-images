@@ -115,6 +115,12 @@ syncRepoImages('<페이지>', [숨길 번호들]);   // 예: syncRepoImages('pro
 - 한글 글자는 배경색으로 지우고 다시 쓰기(영어 Inter / 일본어 Noto Sans CJK JP). 사진 위 글자는 좌우 색을 이어 그리는 방식으로 지움
 - 한글이 많은 부수 화면(라이브콘솔 채팅 등)은 설명 대상 영역만 남기고 블러 처리, 이미지 속 한글 썸네일은 같은 이미지 안의 글자 없는 사진으로 교체
 
+### 송출 프로그램·운영 어드민 팁 (live-stream-pc에서 정리)
+- OBS·PRISM 화면: 담당자 PC에서 프로그램 언어를 영어/일본어로 바꾼 뒤 컴퓨터 화면 제어로 캡처. 설정 창은 값만 화면에서 바꾸고 **취소로 닫기**(저장·방송 시작 금지). 강조는 원본과 같은 초록 스타일(테두리·검은 알약 라벨·번호 핀)
+- 어드민 언어를 바꾸지 않고 번역하기: 어드민은 `/locales/<en|ja>/common.json`, 라이브콘솔은 번들 JS 안의 번역 객체를 읽어 화면 글자만 교체
+- 없는 화면(초저지연 송출정보, 라이브 종료 확인창, 방송 중/준비완료 상태)은 실제 화면 구조를 복제해 화면에서만 만들어 캡처
+- 가격은 영어 `$`, 일본어 `¥` 예시값으로 표시 (예: 10,000원 → $10 / ¥1,000)
+
 ---
 
 ## 3. 이미지를 고칠 때
@@ -133,5 +139,9 @@ https://purge.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<�
 | live-prep-category | 2 | 2 | - | 2026-12-03 |
 | live-scheduling | 3 | 3 | - | 2026-12-03 |
 | live-scheduling-media | 7 | 7 | - | 2026-12-03 |
-| live-scheduling-player (1~10번, 11~15 진행 예정) | 10 | 10 | - | 2026-12-04 |
+| live-scheduling-player | 15 | 15 | - | 2026-12-07 |
 | live-scheduling-operations (21번=2번 같은 이미지, 23번은 라이브콘솔 블러 처리) | 25 | 25 | - | 2026-12-06 |
+| account-setup | 9 | 9 | - | 2026-12-01 |
+| live-scheduling-basic | 8 | 8 | - | 2026-12-03 |
+| live-stream-network | 3 | 3 | - | 2026-12-07 |
+| live-stream-pc (03~06·09·11~17·19 OBS·PRISM 화면, 18번=10번 같은 이미지) | 19 | 19 | - | 2026-12-10 |
