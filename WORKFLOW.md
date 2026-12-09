@@ -147,3 +147,4 @@ https://purge.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<�
 | live-scheduling-basic | 8 | 8 | - | 2026-12-03 |
 | live-stream-network | 3 | 3 | - | 2026-12-07 |
 | live-stream-pc (OBS·PRISM 화면 포함. 원본 10·18번이 같은 이미지라 18.png=원본 19번, 19.png는 사용 안 함) | 18 | 18 | - | 2026-12-10 |
+| live-stream-multistream (01번은 한글 원본 글자 교체, 02번은 목록에 유튜브 줄 추가) | 2 | 2 | - | 2026-12-10 |
