@@ -102,6 +102,8 @@ syncRepoImages('<페이지>', [숨길 번호들]);   // 예: syncRepoImages('pro
 ```
 - 저장소에 있는 번호만 영어·일본어 칸을 채우고, 없는 번호는 그대로 둠
 - **반드시 Push 후 실행**
+- 시트는 **같은 원본 주소를 한 줄로** 묶어서 번호를 매김. 페이지에 같은 이미지가 두 번 나오면 그 뒤 번호가 하나씩 당겨지니, 저장소 파일 번호도 중복을 뺀 순서로 맞추기
+- 실행 후 칸이 빈 번호가 있으면(일시적으로 파일을 못 찾은 경우) 한 번 더 실행
 
 ### 2-7. 확인
 가이드 페이지를 `?lang=en`, `?lang=ja`로 열어:
@@ -144,4 +146,4 @@ https://purge.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<�
 | account-setup | 9 | 9 | - | 2026-12-01 |
 | live-scheduling-basic | 8 | 8 | - | 2026-12-03 |
 | live-stream-network | 3 | 3 | - | 2026-12-07 |
-| live-stream-pc (03~06·09·11~17·19 OBS·PRISM 화면, 18번=10번 같은 이미지) | 19 | 19 | - | 2026-12-10 |
+| live-stream-pc (OBS·PRISM 화면 포함. 원본 10·18번이 같은 이미지라 18.png=원본 19번, 19.png는 사용 안 함) | 18 | 18 | - | 2026-12-10 |
