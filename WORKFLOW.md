@@ -169,3 +169,6 @@ https://purge.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<�
 | live-list-edit (2·3번은 승인완료 상태를 화면에서만 만들어 캡처. 2번 송출정보 창은 live-stream-pc 2번 재사용) | 4 | 4 | - | 2026-12-30 |
 | live-showroom (목록 5줄과 VOD 큐레이션 목록은 화면에서만 추가. 3번은 원본 이미지에 글자만 교체) | 4 | 4 | - | 2026-12-30 |
 | live-end (1번은 live-stream-pc 10번 재사용, 2번은 원본 이미지에 글자만 교체) | 2 | 2 | - | 2026-12-30 |
+| live-tips-urlchange (1번 송출정보 창은 live-stream-pc 2번 재사용, 4번 흐름도는 새로 그림) | 4 | 4 | - | 2026-12-30 |
+| live-tips-schedule-copy | 2 | 2 | - | 2026-12-30 |
+| live-stream-mobile **일부만 완료** (1·5·10·11·12·13·18번. 나머지 12장 2·3·4·6·7·8·9·14·15·16·17·19번은 소스스튜디오·PRISM 앱의 영어·일본어 화면이 필요. 12·13번은 live-stream-pc 7·8번, 18번은 live-end 1번과 같은 이미지) | 7 | 7 | - | 진행 중 |
