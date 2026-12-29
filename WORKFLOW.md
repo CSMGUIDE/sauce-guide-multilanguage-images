@@ -164,3 +164,4 @@ https://purge.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<�
 | live-stream-pc (OBS·PRISM 화면 포함. 원본 10·18번이 같은 이미지라 18.png=원본 19번, 19.png는 사용 안 함) | 18 | 18 | - | 2026-12-10 |
 | live-stream-multistream (01번은 한글 원본 글자 교체, 02번은 목록에 유튜브 줄 추가) | 2 | 2 | - | 2026-12-10 |
 | live-scheduling-coupon (8·10번은 원본 플레이어 사진에 글자만 교체) | 10 | 10 | - | 2026-12-29 |
+| live-scheduling-event (중복 이미지 제외 26장 기준. 5·9·10·12·13·19·23·25·26번은 원본 이미지에 글자만 교체. 메시지 창 미리보기의 "등록"과 퀴즈 답변의 "정답"은 어드민에 한글로 박혀 있어 합성에서 교체) | 26 | 26 | - | 2026-12-30 |
