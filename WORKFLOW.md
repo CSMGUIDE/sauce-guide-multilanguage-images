@@ -14,6 +14,7 @@ Claude에게 "WORKFLOW.md를 읽고 ○○ 페이지 이미지 다국어 작업 
 | 번역 저장소 시트의 "이미지 매핑" 탭 | 원본 주소 ↔ 영어·일본어 주소 짝 |
 | 리드미 End of Body Tag (번역 위젯) | 번역 화면에서 시트의 주소로 이미지를 바꿈, `hide`면 숨김 |
 | 번역 Apps Script의 `syncRepoImages` | 저장소 파일을 보고 시트를 자동으로 채움 |
+| 이 저장소의 `_text/en/`, `_text/ja/` | **번역 파일** (2026-12-22부터). 페이지별 문장 번역과 언어별 이미지 주소를 미리 담아 둔 파일. 이미지 작업에서는 **건드리지 않음** |
 
 이미지 주소 규칙:
 ```
@@ -22,6 +23,13 @@ https://cdn.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<페�
 - `<페이지>`: `docs.sauce.im/docs/` 뒤 부분 (예: `product-management`)
 - `<언어>`: `en` / `ja`
 - `<번호>`: 페이지 위에서부터 본문 이미지 순서, 두 자리 (`01`, `02` …)
+
+### 번역 파일과 이미지 작업의 관계 (2026-12-22 번역 속도 개선 이후)
+- 번역 위젯은 페이지를 열면 `_text/<언어>/<페이지>.json` 번역 파일을 먼저 읽고, 파일에 없는 것만 번역 서버(Apps Script)에 물어봄
+- **`_text` 폴더는 지우거나 덮어쓰지 않기.** 없어지면 번역이 예전의 느린 방식으로 돌아감
+- 이미지 교체는 지금까지처럼 **Push → `syncRepoImages` 실행**으로 끝남. 번역 파일을 다시 만들지 않아도 이미지는 바뀜
+- 번역 파일 속 이미지 주소는 파일을 다시 만들 때 갱신됨. 확인할 때 파일 안에 예전 주소가 보여도 반영 실패가 아님 → 판단은 2-7처럼 실제 페이지(`?lang=en`, `?lang=ja`)에서
+- 번역 파일 다시 만들기는 선택 (문장과 이미지를 동시에 바꾸고 싶을 때, 여러 챕터를 끝낸 뒤 한 번에). 방법은 프로젝트 문서 `번역파일_갱신_절차` 참고
 
 ---
 
@@ -90,6 +98,7 @@ https://cdn.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<페�
 | 앱스킴 정보 입력 | Enter app scheme info | アプリスキーム情報を入力 |
 | 상품 상세 화면 / 편성표 내 상품 정보 / 상품 목록 | Product details screen / Product info in the live schedule / Product list | 商品詳細画面 / 編成表内の商品情報 / 商品一覧 |
 | 구매하기 / 사전 예약하기 | Buy / Pre-order | 購入する / 事前予約 |
+| 다운로드 가능한 상태 / 다운로드 완료된 상태 / 쿠폰 소진 상태 | Available to download / Downloaded / Out of stock | ダウンロード可能 / ダウンロード済み / 配布終了 |
 
 ### 2-5. 저장소에 넣기
 1. 저장소 폴더(`C:\yhs\업무\sauce-guide-multilanguage-images`)에 `<페이지>/<언어>/<번호>.png`로 저장
@@ -123,6 +132,12 @@ syncRepoImages('<페이지>', [숨길 번호들]);   // 예: syncRepoImages('pro
 - 없는 화면(초저지연 송출정보, 라이브 종료 확인창, 방송 중/준비완료 상태)은 실제 화면 구조를 복제해 화면에서만 만들어 캡처
 - 가격은 영어 `$`, 일본어 `¥` 예시값으로 표시 (예: 10,000원 → $10 / ¥1,000)
 
+### 등록 창·목록 복제 팁 (live-scheduling-coupon에서 정리)
+- 어드민 언어를 바꾸지 않고, 실제 화면 요소를 복제해 흰 바탕 위에 올린 뒤 `/locales/<en|ja>/common.json` 번역으로 글자를 바꿔 캡처. 원래 화면과 입력값은 그대로 남음
+- 일본어는 복제한 화면에 `lang="ja"`와 일본어 글꼴(Yu Gothic UI·Meiryo)을 지정. 안 하면 한자 일부가 다른 글꼴로 섞여 나옴
+- 목록 행이 모자라면 실제 행을 복제해 화면에서만 늘림 (등록 버튼 누르지 않음)
+- 앱의 브라우저 패널이 숨겨져 있으면 `requestAnimationFrame`이 멈춤 → 대기는 `setTimeout`으로
+
 ---
 
 ## 3. 이미지를 고칠 때
@@ -142,9 +157,10 @@ https://purge.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<�
 | live-scheduling | 3 | 3 | - | 2026-12-03 |
 | live-scheduling-media | 7 | 7 | - | 2026-12-03 |
 | live-scheduling-player | 15 | 15 | - | 2026-12-07 |
-| live-scheduling-operations (21번=2번 같은 이미지, 23번은 라이브콘솔 블러 처리) | 25 | 25 | - | 2026-12-06 |
+| live-scheduling-operations (원본 21번=2번 같은 이미지라 21~24.png=원본 22~25번, 25.png는 사용 안 함. 22.png는 라이브콘솔 블러 처리. 2026-12-29 번호 수정) | 24 | 24 | - | 2026-12-06 |
 | account-setup | 9 | 9 | - | 2026-12-01 |
 | live-scheduling-basic | 8 | 8 | - | 2026-12-03 |
 | live-stream-network | 3 | 3 | - | 2026-12-07 |
 | live-stream-pc (OBS·PRISM 화면 포함. 원본 10·18번이 같은 이미지라 18.png=원본 19번, 19.png는 사용 안 함) | 18 | 18 | - | 2026-12-10 |
 | live-stream-multistream (01번은 한글 원본 글자 교체, 02번은 목록에 유튜브 줄 추가) | 2 | 2 | - | 2026-12-10 |
+| live-scheduling-coupon (8·10번은 원본 플레이어 사진에 글자만 교체) | 10 | 10 | - | 2026-12-29 |
