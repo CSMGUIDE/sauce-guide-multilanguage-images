@@ -191,3 +191,5 @@ https://purge.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<�
 | liveconsole-coupon (1번은 글자가 없어 원본 그대로, 5번은 live-scheduling-coupon 10번과 같은 이미지. 2번 쿠폰 창은 지금 화면에 맞춰 "등록" 대신 "저장"이고 수정 창에 삭제 버튼이 있음. 6번에 슬롯 배너 클릭수 추가. 그리는 도구: `_assets/liveconsole_panels.py c1~c6`) | 6 | 6 | - | 2026-12-30 |
 | liveconsole-analytics-widget (6장 모두 지금 화면 구성과 번역 문구로 새로 그림. 일본어 "UV(순시청자)"는 화면에 瞬時聴者로 잘못 나와 ユニーク視聴者로 표기. 그리는 도구: `_assets/liveconsole_panels.py a1~a6`) | 6 | 6 | - | 2026-12-30 |
 | liveconsole-event-reward (1·4·5번은 지금 화면 구성으로 새로 그려 탭이 "이벤트·리워드" 순서. 2번 플레이어는 라이브콘솔 공용 플레이어, 연결 페이지 예시는 새로 그림. 3번은 원본 이미지에 글자만 교체. 6번은 live-analysis 3번에 강조 테두리만 추가. 그리는 도구: `_assets/liveconsole_panels.py e1~e6`) | 6 | 6 | - | 2026-12-30 |
+
+- 한국어 이미지 7장(liveconsole-insert 2·3, liveconsole-coupon 2·6, liveconsole-event-reward 1·4·6)도 지금 화면으로 새로 만듦 (2026-12-30). 다시 그리기: `python3 _assets/liveconsole_panels.py <출력폴더> i2,i3,c2,c6,e1,e4,e6 ko` (Pretendard 글꼴 필요). 한국어 이미지를 가이드에서 교체한 뒤에는 그 페이지의 `syncRepoImages`를 실행

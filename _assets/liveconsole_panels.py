@@ -1,13 +1,18 @@
 # liveconsole-insert 3, liveconsole-coupon 6, liveconsole-analytics-widget 6, liveconsole-event-reward 6장 (2026-12-30)
 # 라이브콘솔 창(인서트·쿠폰·실시간 통계·이벤트 리워드)을 운영의 지금 화면 구성과 번역 문구로 HTML에 새로 그려 캡처. 사진은 가이드 원본에서 자른 조각(liveconsole-panels/)
-# 사용: python3 liveconsole_panels.py <출력폴더> [i1,c2,a4,e5 …] [en,ja]   (playwright + chromium 필요)
+# 사용: python3 liveconsole_panels.py <출력폴더> [i1,c2,a4,e5 …] [en,ja]   한국어: <출력폴더> i2,i3,c2,c6,e1,e4,e6 ko   (playwright + chromium 필요)
 import os,sys,io,base64
 from PIL import Image,ImageDraw,ImageFilter
 from playwright.sync_api import sync_playwright
 HERE=os.path.dirname(os.path.abspath(__file__));R=HERE+'/../';AS=HERE+'/liveconsole-panels/';A='file://'+AS;OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/w/out'
 import liveconsole_images as M
 L='en'
-def t(e,j):return e if L=='en' else j
+KO={'Real-time viewer count': '실시간 시청자수', 'UV (Unique Viewers)': 'UV(순시청자)', 'PV (Views)': 'PV(조회)', 'Watch Time (VH)': '시청시간(VH)', 'Average Watch Time (VH)': '평균 시청시간(VH)', 'Product Clicks': '상품 클릭수', 'Banner Clicks': '배너 클릭수', 'Slot banner clicks': '슬롯 배너 클릭수', 'Coupon Clicks': '쿠폰 클릭수', 'Share Clicks': '공유 클릭 수', 'Chat Participation Count': '채팅 참여수', 'Likes': '좋아요수', 'Event Participation Count': '이벤트 참여수', 'Reward Participation Count': '리워드 참여수', 'Product Quantity': '상품 수량', 'Order Count': '주문건수', 'Views/Watch Time': '조회/시청시간', 'Click Event': '클릭 이벤트', 'Chat Participation': '채팅 참여', 'Event Participation': '이벤트 참여', 'Payment History': '결제내역', 'Real-time Statistics': '실시간 통계', 'Data is automatically refreshed every 1 minute, and up to 4 widgets can be set.': '데이터는 1분 주기로 자동으로 갱신되며, 최대 4개의 위젯을 설정할 수 있습니다.', 'Cancel': '취소', 'Save': '저장', 'Insert Image/Video': '인서트 이미지/동영상', 'You can change the order of insert files by dragging with the mouse.': '마우스 드래그를 통해 인서트파일 순서를 변경할 수 있습니다.', 'Image/Video': '이미지/동영상', 'Add Image': '이미지 추가', 'Add Video': '동영상 추가', 'You can register up to 30 images.': '이미지는 최대 30장까지 등록할 수 있습니다.', 'Exceeded images cannot be registered.': '초과된 이미지는 등록되지 않습니다.', 'Upload': '업로드', 'Recommended Image Size': '권장 이미지 크기', 'Portrait Mode (9:16): Width 450px, Height 800px': '세로모드(9:16) : 가로 450px, 세로 800px', 'Landscape Mode (16:9): Width 800px, Height 450px': '가로모드(16:9) : 가로 800px, 세로 450px', 'File Format: JPG, PNG, GIF (Max 1MB)': '파일 형식 : JPG, PNG, GIF(최대 1MB)', 'Maximum 30 images can be registered': '최대 30장 등록 가능', 'View Details': '상세보기', 'Number of inserts': '등록된 인서트 수', 'Delete insert': '인서트 삭제', 'Coupon': '쿠폰', 'Coupon List': '쿠폰 목록', 'Add': '추가', 'Image': '이미지', 'Coupon Name': '쿠폰명', 'Issuance Closed': '발급 마감', 'Exposure Status': '노출여부', 'Download': '다운로드', '10% off coupon': '10% 할인쿠폰', '20% off coupon': '20% 할인쿠폰', '30% off coupon': '30% 할인쿠폰', 'Please enter a coupon name.': '쿠폰명을 입력해주세요.', 'Edit': '수정', 'Delete': '삭제', 'Recommended image size: Width 320px, Height 240px': '권장 이미지 크기 가로 320px, 세로 240px', 'File Format: JPG, JPEG, PNG, GIF (1MB recommended)': '파일 형식 JPG, JPEG, PNG, GIF (권장 1M)', 'The registered image is displayed by default in the coupon list and, if set, also displayed on the player screen.': '등록한 이미지는 쿠폰 목록에 기본 표시되며, 설정 시 플레이어 화면에도 노출됩니다.', 'Coupon Content': '쿠폰 내용', 'Coupons are available only in the app and may be excluded for some products.': '쿠폰은 앱 전용으로 사용가능하며, 일부 상품은 적용 제외될 수 있습니다.', 'Link Redirect': '링크 이동', 'Link URL': '링크 URL', 'Please enter the URL to navigate to.': '이동할 URL을 입력해주세요.', 'App Scheme': '앱 스킴', 'Login Required': '로그인 필요', 'Required': '필요', 'Not Required': '불필요', 'Set whether login is required when clicking. If &#39;Required&#39; is selected, the login screen will appear first, and the click event will be executed after login.': "클릭 시 로그인 필요 여부를 설정합니다. '필요' 선택 시 로그인 창이 먼저 노출되며, 로그인 후 클릭 이벤트가 실행됩니다.", 'When used simultaneously with a reward event, the coupon will be displayed at the bottom of the reward area.': '리워드 이벤트와 동시에 사용할 경우 쿠폰은 리워드 영역 하단에 노출됩니다.', 'The background is a sample image, only indicating where the coupon will be displayed.': '배경은 예시 이미지로 쿠폰이 노출될 위치만 참고해 주세요.', 'Event': '이벤트', 'Reward': '리워드', 'Event Result': '이벤트 결과', 'Number of Reward Participants': '리워드 참여자 수', 'Number of Reward Achievers': '리워드 달성자 수', 'Event Management': '이벤트 관리', 'Event in Progress': '이벤트 진행', '* When the event starts, notify viewers to click the [Participate] button displayed in the player.': '* 이벤트가 시작되면 플레이어에 노출되는 [참여] 버튼을 시청자들이 누를 수 있도록 알려주세요.', '* Available after the live starts.': '* 라이브 시작 후 진행 가능', '* Can be set after the live starts.': '* 라이브 시작 후 설정 가능', 'Achievement Criteria': '달성 기준', 'Select': '선택', 'Announcement Message': '안내 메시지', 'Thank you for watching!': '시청해주셔서 감사합니다!', 'Please enter the message to be delivered to reward achievers.': '리워드 달성자에게 전달되는 메시지를 입력해주세요.', '* Up to 30 characters (60 bytes) including spaces allowed.': '* 공백 포함 최대 30자(60 bytes) 입력 가능', 'Connection URL': '연결 URL', 'Please enter the URL of the page reward achievers will be redirected to.': '리워드 달성자가 클릭하여 이동할 페이지의 URL을 입력해주세요.', '* Up to 100 characters (200 bytes) allowed.': '* 최대 100자(200 bytes) 입력 가능', 'Event Memo': '이벤트 메모', 'Confirm': '확인', 'Input': '입력', 'nowrap': 'nowrap', 'normal': 'nowrap', '60px': 'auto'}
+def t(e,j):  # 한국어는 KO 표에서 찾고, 크기 값은 일본어와 같은 값 사용
+    if L!='ko':return e if L=='en' else j
+    if isinstance(e,str) and e not in KO:MISS.add(e)
+    return KO.get(e,e) if isinstance(e,str) else j
+MISS=set()
 B='#0019ff'
 SY={n:'data:image/png;base64,'+base64.b64encode(open(AS+f'ic_{n}.png','rb').read()).decode() for n in('prompter','signal','broadcast','widget','megaphone','image','coupon','gift','setting','help-circle-line')}
 def sy(n,s=24,c='#1a1a1a'):return f'<span class="m_{n}" style="width:{s}px;height:{s}px;background:{c};flex:none;display:inline-block"></span>'
@@ -21,7 +26,7 @@ H=lambda s=15:sy('help-circle-line',s,'#a3a3a3')
 def bx(n):return f'<span class="bdg">{n}</span>'
 def tg(on,c=''):return f'<span class="tg {"on" if on else ""} {c}"><i>{ic(CK,13,"#4169e1",2.6) if on else ""}</i></span>'
 CSS='''*{box-sizing:border-box;margin:0;padding:0}body{background:#fff;color:#1a1a1a;-webkit-font-smoothing:antialiased;overflow:hidden}
-html[lang=en] body{font-family:Inter,"Noto Color Emoji"}html[lang=ja] body{font-family:"Noto Sans CJK JP","Noto Color Emoji"}
+html[lang=en] body{font-family:Inter,"Noto Color Emoji"}html[lang=ko] body{font-family:Pretendard,"Noto Color Emoji"}html[lang=ja] body{font-family:"Noto Sans CJK JP","Noto Color Emoji"}
 .a{position:absolute}.r{display:flex;align-items:center}.pn{position:absolute;width:600px;background:#fff;border-radius:8px;box-shadow:0 3px 14px #0003;overflow:hidden;font-size:14px}
 .hd{height:64px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e6e6e6;font-size:20px;font-weight:700}.sub{font-size:14px;font-weight:400;color:#555;margin-top:5px;white-space:nowrap}
 .bdg{background:#e6f1ff;color:#3b78f0;border-radius:12px;padding:0 10px;height:24px;line-height:24px;font-weight:700;font-size:13px;display:inline-block}
@@ -100,6 +105,7 @@ def c6():
     return 527,438,1,f'<div class="a" style="left:0;top:0;width:478px;height:438px;overflow:hidden;background:#fff;border-right:1px solid #ddd">{panel(h,0,0,900,.79,st="border-radius:0;box-shadow:none")}</div>'+sidebar(480,-6,47,460,20,33,44.5).replace('border-radius:8px',''),"const s=q('.s_widget');add(`<div class='rg' style='left:${s.x-23}px;top:${s.y-23}px;width:46px;height:46px;border-radius:50%'></div>`);line([[478,205],[478,420]],'d',{s:7,w:3});hand(478,404,30);ring('.k_cc',2,8)"
 # ---------- 인서트 ----------
 def tile(n):
+    if L=='ko':return f'<img src="{A}ko/t{n}.png">'
     if n in(1,3,4):
         I=t(('LIVE DEAL','Today only','COUPON'),('ライブ特価','本日限定','クーポン'))
         if n==1:
@@ -125,14 +131,19 @@ def i2():
     P=panel(ihead(8)+G+'</div>',80,66,952,1.07,st='border:2px solid #dcdcf0;border-radius:18px;box-shadow:none').replace('class="tl  t2"','class="tl t2" ').replace('t2" style="','t2" style="outline:2px solid #4169e1;')
     U=f'<div class="hd" style="height:62px;border:0">{t("Add Image","画像追加")}{ic(X,18,"#666")}</div><div style="margin:14px 19px;background:#fafafa;border:1px dashed #bbb;border-radius:6px;height:162px;text-align:center;padding-top:42px;font-size:13.5px;line-height:21px;color:#444">{t("You can register up to 30 images.","画像は最大30枚まで登録できます。")}<br>{t("Exceeded images cannot be registered.","超過した画像は登録されません。")}<br><span class="bt up" style="margin-top:9px;color:#222">{ic("<path d=\'M12 16V4M6 9L12 3L18 9M4 15V21H20V15\'/>",14,"#333")}{t("Upload","アップロード")}</span></div><div style="margin:0 19px;background:#fafafa;border-radius:6px;padding:12px 14px;font-size:12px;line-height:17px;color:#777;display:flex;gap:10px"><span style="width:16px;height:16px;border:1.5px solid #888;border-radius:8px;font:600 10px/13px Inter;text-align:center">i</span><div>{t("Recommended Image Size","推奨画像サイズ")}<br>- {t("Portrait Mode (9:16): Width 450px, Height 800px","縦モード(9:16)：横450px、縦800px")}<br>- {t("Landscape Mode (16:9): Width 800px, Height 450px","横モード(16:9)：横800px、縦450px")}<br>{t("File Format: JPG, PNG, GIF (Max 1MB)","ファイル形式：JPG、PNG、GIF（最大1MB）")}<br>{t("Maximum 30 images can be registered","最大30枚登録可能")}</div></div><div style="text-align:right;padding:36px 38px;font-weight:600">{t("Cancel","キャンセル")}</div>'
     S='border:2px solid #dcdcf0;border-radius:18px;box-shadow:none;width:608px'
-    D=f'<div style="height:44px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:13px">{t("View Details","詳細を見る")}{ic(X,12,"#777")}</div><img src="{A}scarf.png" style="display:block;width:582px;margin:0 11px;border:1px solid #ddd">'
-    return 1520,1142,1,bg(0,0,50)+panel(U,832,66,460,1,'up',S)+panel(D,832,562,522,1,'dt',S)+P,f"let b=q('.cnt'),c=q('.up'),d=q('.ai');call('{t('Number of inserts','登録済みインサート数')}',b.x-6,b.t-1,'d',19,44);b=q('.t2 .x');call('{t('Delete insert','インサートを削除')}',b.x-4,b.t-1,'d',17,38);line([[d.x,d.t],[d.x,d.t-20],[780,d.t-20],[780,c.y],[c.l-3,c.y]],'r');hand(d.x+4,d.y-2);b=q('.t8');line([[b.l+b.w*.6,b.t+b.h*.535],[830,b.t+b.h*.535]],'r');hand(b.l+b.w*.47,b.t+b.h*.42)"
+    D=f'<div style="height:44px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:13px">{t("View Details","詳細を見る")}{ic(X,12,"#777")}</div><img src="{A}{'ko/' if L=='ko' else ''}scarf.png" style="display:block;width:582px;margin:0 11px;border:1px solid #ddd">'
+    return 1520,1142,1,bg(0,0,50)+panel(U,832,66,460,1,'up',S)+panel(D,832,562,522,1,'dt',S)+P,f"let b=q('.cnt'),c=q('.up'),d=q('.ai');call('{t('Number of inserts','登録済みインサート数')}',b.x-6,b.t-1,'d',19,44);b=q('.t2 .x');call('{t('Delete insert','インサートを削除')}',b.x-4,b.t-1,'d',17,38);line([[d.x,d.t],[d.x,d.t-20],[780,d.t-20],[780,c.y],[c.l-3,c.y]],'r');hand(d.x+4,d.y-2);b=q('.t8');line([[b.l+b.w*{.65 if L=='ko' else .6},b.t+b.h*.535],[830,b.t+b.h*.535]],'r');{'' if L=='ko' else 'hand(b.l+b.w*.47,b.t+b.h*.42)'}"
 def i3():
     G='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">'+''.join(tl(n,132,235) for n in(1,2,3))+'<div></div>'+''.join(tl(n,132,235) for n in(5,6,7,8))+'</div>'
     P=f'<div class="a" style="left:420px;top:46px;width:680px;height:568px;overflow:hidden">{panel(ihead(12)+G+"</div>",20,20,1000,1.07,st="border:2px solid #dcdcf0;border-radius:18px;box-shadow:none")}</div>'
-    return 1520,614,1,bg(0,0,50)+P,f"document.querySelector('.t2').style.opacity=.45;const a=q('.t3'),s=q('.t2');add(`<div class='a' style='left:${{a.r+4}}px;top:${{a.t}}px;width:3px;height:${{a.h}}px;background:#0019ff'></div>`);add(`<img class='a' src='{A}t2.png' style='z-index:9;left:${{a.r+18}}px;top:${{a.t+16}}px;width:${{a.w}}px;height:${{a.h}}px;border:3px dashed #0019ff;border-radius:6px'>`);add(`<div class='a' style='z-index:24;left:${{s.x-6}}px;top:${{a.y-3.5}}px;width:${{a.r-s.x-14}}px;height:7px;background:linear-gradient(90deg,#0019ff00,#0019ff)'></div>`);line([[a.r-30,a.y],[a.r+2,a.y]],'r',{{s:17,w:6}});hand(a.x+2,a.y+2,54)"
+    return 1520,614,1,bg(0,0,50)+P,f"document.querySelector('.t2').style.opacity=.45;const a=q('.t3'),s=q('.t2');add(`<div class='a' style='left:${{a.r+4}}px;top:${{a.t}}px;width:3px;height:${{a.h}}px;background:#0019ff'></div>`);add(`<img class='a' src='{A}{'ko/' if L=='ko' else ''}t2.png' style='z-index:9;left:${{a.r+18}}px;top:${{a.t+16}}px;width:${{a.w}}px;height:${{a.h}}px;border:3px dashed #0019ff;border-radius:6px'>`);add(`<div class='a' style='z-index:24;left:${{s.x-6}}px;top:${{a.y-3.5}}px;width:${{a.r-s.x-14}}px;height:7px;background:linear-gradient(90deg,#0019ff00,#0019ff)'></div>`);line([[a.r-30,a.y],[a.r+2,a.y]],'r',{{s:17,w:6}});hand(a.x+2,a.y+2,54)"
 # ---------- 쿠폰 ----------
 def cake(badge=None):  # live-scheduling-coupon 10번의 왼쪽 플레이어. 쿠폰 자리는 지우거나 주황 쿠폰으로 교체
+    if L=='ko':  # 한국어 원본 플레이어(이미 어둡게 처리된 화면)
+        im=Image.open(AS+'ko/phone.png').convert('RGB')
+        if badge:
+            im=im.resize((992,1764),Image.LANCZOS);x0,y0,x1,y1=752,166,962,430;d=ImageDraw.Draw(im);M.L='ko';d.rectangle([x0,y0,x1,y1],fill=(255,92,10));f=lambda y,v,z,b:d.text(((x0+x1)/2,y0+y),v,font=M.F(z,b),fill='white',anchor='mm');f(56,'COUPON',24,2);f(122,badge,76,3);d.line([(x0+24,y0+176),(x1-24,y0+176)],fill='white',width=2);f(214,'쿠폰 다운받기',26,2)
+        return im
     im=Image.open(R+f'live-scheduling-coupon/{L}/10.png').convert('RGB').crop((31,30,541,939));p=im.load()
     for x0,y0,y1 in((366,76,174),(502,582,613)):  # 원본의 쿠폰과 파란 점선 지우기 (위아래 색을 이어 그림)
         for x in range(x0,510):
@@ -159,7 +170,7 @@ def cform(edit):
     F+=f'<div class="fd"><b>{t("Click Event","クリックイベント")}{rq}</b><div><div class="in">{t("Link Redirect","リンクを移動")}<svg width="12" height="8" viewBox="0 0 12 8"><path d="M0 0H12L6 8Z" fill="#777"/></svg></div></div></div>'
     F+=f'<div class="fd"><b>{t("Link URL","リンクURL")}{rq}</b><div><div class="r" style="gap:5px"><span style="height:32px;line-height:30px;border:1px solid #ccc;border-radius:16px;background:#f3f3f3;padding:0 11px;font-size:12.5px;font-weight:600;white-space:nowrap">Web URL</span><div class="in" style="flex:1;font-size:{t(10.6,10.5)}px">{"https://sauce.im" if edit else "<span class=ph>"+t("Please enter the URL to navigate to.","移動するURLを入力してください。")+"</span>"}</div></div><div class="bt" style="width:100%;justify-content:center;height:36px;margin-top:7px">{ic(PL,13)}{t("App Scheme","アプリスキーム")}</div></div></div>'
     F+=f'<div class="fd" style="border-bottom:1px solid #e4e4e4"><b>{t("Login Required","ログイン必要")}</b><div><span style="display:inline-flex;border:1px solid #999;border-radius:4px;overflow:hidden;font-size:13px;line-height:34px"><span style="background:#4169f0;color:#fff;padding:0 10px">{t("Required","必要")}</span><span style="padding:0 10px">{t("Not Required","不要")}</span></span>{nt(t("Set whether login is required when clicking. If &#39;Required&#39; is selected, the login screen will appear first, and the click event will be executed after login.","クリック時にログインが必要かどうかを設定します。「必要」を選択するとログイン画面が先に表示され、ログイン後にクリックイベントが実行されます。"))}</div></div>'
-    V=f'<img src="{data(im)}" style="width:360px;display:block;border-radius:16px;filter:brightness(.78)">'+nt(t('When used simultaneously with a reward event, the coupon will be displayed at the bottom of the reward area.','リワードイベントと同時に使用する場合、クーポンはリワード領域の下部に表示されます。'),t('The background is a sample image, only indicating where the coupon will be displayed.','背景はサンプル画像であり、クーポンが表示される位置の参考にしてください。'))
+    V=f'<img src="{data(im)}" style="width:360px;display:block;border-radius:16px;{'' if L=='ko' else 'filter:brightness(.78)'}">'+nt(t('When used simultaneously with a reward event, the coupon will be displayed at the bottom of the reward area.','リワードイベントと同時に使用する場合、クーポンはリワード領域の下部に表示されます。'),t('The background is a sample image, only indicating where the coupon will be displayed.','背景はサンプル画像であり、クーポンが表示される位置の参考にしてください。'))
     d=f'<span class="bt" style="color:#f03e3e;border-color:#f03e3e;height:42px;padding:0 16px;margin-right:auto">{t("Delete","削除")}</span>' if edit else ''
     return f'<div class="hd" style="border:0">{t("Coupon","クーポン")}{ic(X,18,"#222")}</div><div style="display:flex;gap:16px;padding:4px 20px"><div style="width:448px">{F}</div><div style="width:360px">{V}</div></div>'+ft(d).replace('border-top:1px solid #e6e6e6','')
 def c2():
@@ -179,7 +190,7 @@ def result(z=1):
     return f'<div class="sec n6" style="margin:18px 0 13px;font-size:15px;width:max-content">{t("Event Result","イベント結果")}</div><div style="border:1px solid #ccc;border-radius:5px;padding:20px 20px 6px">{r(1,t("Number of Reward Participants","リワード参加者数"))}{r(2,t("Number of Reward Achievers","リワード達成者数"))}</div>'
 def reward(live):
     W=t(148,112);sm='font-size:11.5px;color:#777;';lab=lambda c,v,h=0,r=0:f'<div class="r {c}" style="font-weight:600;font-size:13.5px;gap:6px;width:max-content">{v}{H(17) if h else ""}{"<span class=rq style=margin-top:-8px;margin-left:-3px>*</span>" if r else ""}</div>'
-    bs=f'<span class="r" style="gap:6px"><span class="bt" style="height:26px;font-size:12px">{t("Cancel","キャンセル")}</span><span class="bt" style="height:26px;font-size:12px;background:#4169e1;border-color:#4169e1;color:#fff">{t("Save","保存")}</span></span>';ed=f'<div style="text-align:right;margin-top:10px"><span class="bt" style="height:25px;font-size:12px">{PEN}{t("Edit","編集")}</span></div>'
+    bs=f'<span class="r" style="gap:6px"><span class="bt" style="height:26px;font-size:12px">{t("Cancel","キャンセル")}</span><span class="bt" style="height:26px;font-size:12px;background:#4169e1;border-color:#4169e1;color:#fff">{t("Save","保存")}</span></span>';ed=f'<div style="text-align:right;margin-top:10px"><span class="bt" style="height:25px;font-size:12px">{PEN}{"편집" if L=="ko" else t("Edit","編集")}</span></div>'
     n=lambda v:f'<div style="{sm}margin:12px 0 18px">{v}</div>'
     b=f'<div style="font-weight:700;font-size:15px;margin:16px 0 20px">{t("Event Management","イベント管理")}</div><div class="r">{lab("n1",t("Event in Progress","イベント進行"))}<span style="margin-left:22px;opacity:{1 if live else .8}">{tg(0)}</span></div>'
     b+=n(t('* When the event starts, notify viewers to click the [Participate] button displayed in the player.','* イベントが開始されると、プレイヤーに表示される[参加]ボタンを視聴者に案内してください。') if live else t('* Available after the live starts.','* ライブ開始後に進行可能'))
@@ -217,22 +228,34 @@ def e3(d):
     c.rr((443,202,495,232),15,V);c.tx(469,217,J,13,M.WH,2,'m');c.rr((588,208,700,272),32,V);c.tx(644,240,J,28,M.WH,2,'m')
     s,s2=st;v=t('Thank you for watching!','ご視聴ありがとうございました！');w=M.tw(v,12.5,1)+26+22;x0=335-w/2;c.rr((x0,687,x0+w,717),7,M.WH);c.im.paste(s,(round(x0+10),694));c.im.paste(s2,(round(x0+w-23),694));c.d=ImageDraw.Draw(c.im);c.tx(335,702,v,12.500,M.K,1,'m');c.im.save(d)
 def e6(d):
-    im=Image.open(R+f'live-analysis/{L}/03.png').convert('RGB');k=3040/740;c=M.C(im);h=Image.new('RGBA',im.size,(0,0,0,0))
-    x0,y0,x1,y1=(438.5*k,325.5*k,563.5*k,375.500*k)
-    for i in range(3):pass
-    ImageDraw.Draw(h).rounded_rectangle([x0-10,y0+4,x1+10,y1+26],22,fill=(0,25,255,90));h=h.filter(ImageFilter.GaussianBlur(14));bx_=(round(x0),round(y0),round(x1),round(y1));card_=im.crop(bx_);im.paste(h,(0,0),h);im.paste(card_,bx_[:2]);ImageDraw.Draw(im).rounded_rectangle([x0-6,y0-6,x1+6,y1+6],18,outline=(0,25,255),width=7);im.save(d)
+    if L=='ko':  # live-analysis 3번과 같은 화면을 한국어로 그림
+        src=open(HERE+'/live_analysis_images.py').read().split("\ndef run(ks)")[0];G={'__file__':HERE+'/live_analysis_images.py','__name__':'x'};exec(src,G)
+        k={'UV (Unique Viewers)':'UV(순시청자)','PV (Page Views)':'PV(조회)','Receive notification click count':'알림받기 클릭수','Number of notification registrations':'알림 등록수','Product Clicks':'상품 클릭수','Broadcast Share Clicks':'방송 공유 클릭수','Watch Time (VH)':'시청시간(VH)','Average Watch Time (VH)':'평균 시청시간(VH)','Payment Amount':'결제 금액','Number of Chat Messages':'채팅수','Number of Likes':'좋아요수','Banner Clicks':'배너 클릭수','Slot banner clicks':'슬롯 배너 클릭수','Coupon Clicks':'쿠폰 클릭수','Event Participation':'이벤트 참여','Reward Participation':'리워드 참여','Live Analysis':'라이브 분석','Live Preview':'라이브 예고','Live':'라이브','19s':'19초','39h 6m 30s':'39시간 6분 30초','$5,200':'5,200,000원'}
+        def tt(e,j):
+            if isinstance(e,str) and e not in k:MISS.add('e6:'+e[:60])
+            return k.get(e,e) if isinstance(e,str) else j
+        G['t']=tt;G['LG']='ko';h=G['im'](3);pg=BR.new_page(viewport={'width':1700,'height':1400},device_scale_factor=2)
+        open('/tmp/lcq_ko_e6.html','w').write(f'<!doctype html><html lang=ko><meta charset=utf-8><style>{FONT}{G["CSS2"]}body{{font-family:Pretendard}}</style><div id=r>{h}</div>');pg.goto('file:///tmp/lcq_ko_e6.html');pg.evaluate('document.fonts.ready');pg.wait_for_timeout(300);pg.locator('#r').screenshot(path=d)
+        b=pg.evaluate("()=>{const e=[...document.querySelectorAll('.k')].pop().getBoundingClientRect(),r=document.querySelector('#r').getBoundingClientRect();return [e.left-r.left,e.top-r.top,e.right-r.left,e.bottom-r.top]}");pg.close();mark(Image.open(d).convert('RGB'),[2*v for v in b],d);return
+    k=3040/740;mark(Image.open(R+f'live-analysis/{L}/03.png').convert('RGB'),(438.5*k,325.5*k,563.5*k,375.5*k),d)
+def mark(im,b,d):
+    x0,y0,x1,y1=b;h=Image.new('RGBA',im.size,(0,0,0,0));ImageDraw.Draw(h).rounded_rectangle([x0-10,y0+4,x1+10,y1+26],22,fill=(0,25,255,90));h=h.filter(ImageFilter.GaussianBlur(14));q=tuple(round(v) for v in b);c=im.crop(q);im.paste(h,(0,0),h);im.paste(c,q[:2]);ImageDraw.Draw(im).rounded_rectangle([x0-6,y0-6,x1+6,y1+6],18,outline=(0,25,255),width=7);im.save(d)
+PRE=os.environ.get('PRETENDARD','/tmp/w/n/node_modules/pretendard/dist/public/static/')  # 한국어 글꼴: npm i pretendard
+FONT=''.join(f'@font-face{{font-family:Pretendard;font-weight:{w};src:url("file://{PRE}Pretendard-{n}.otf")}}' for w,n in((400,'Regular'),(500,'Medium'),(600,'SemiBold'),(700,'Bold')))
 PG={'i':('insert',3),'c':('coupon',6),'a':('analytics-widget',6),'e':('event-reward',6)}
 if __name__=='__main__':
     only=sys.argv[2].split(',') if len(sys.argv)>2 and sys.argv[2] else [k+str(n) for k,(p,m) in PG.items() for n in range(1,m+1)]
     with sync_playwright() as p:
-        b=p.chromium.launch()
+        b=BR=p.chromium.launch()
         for L in(sys.argv[3].split(',') if len(sys.argv)>3 else('en','ja')):
             for k in only:
                 d=f'{OUT}/liveconsole-{PG[k[0]][0]}/{L}/';os.makedirs(d,exist_ok=True);d+=f'0{k[1]}.png'
+                if L=='ko':d=f'{OUT}/liveconsole-{PG[k[0]][0]}_ko_0{k[1]}.png'
                 if k=='c1':Image.open(AS+'icons.png').save(d);continue
                 if k=='c5':Image.open(R+f'live-scheduling-coupon/{L}/10.png').save(d);continue
                 if k in('e3','e6'):globals()[k](d);continue
-                W,HT,s,h,js=globals()[k]();f=f'/tmp/lcq_{L}_{k}.html'
-                open(f,'w').write(f'<!doctype html><html lang="{L}"><meta charset="utf-8"><style>{CSS}</style><body>{h}<script>const HAND="file://{HERE}/pointer.png";document.fonts.ready.then(()=>{{{JS}{js}}})</script></body></html>')
+                W,HT,s,h,js=globals()[k]();s=2 if L=='ko' and W>600 else s;f=f'/tmp/lcq_{L}_{k}.html'
+                open(f,'w').write(f'<!doctype html><html lang="{L}"><meta charset="utf-8"><style>{FONT if L=="ko" else ""}{CSS}</style><body>{h}<script>const HAND="file://{HERE}/pointer.png";document.fonts.ready.then(()=>{{{JS}{js}}})</script></body></html>')
                 g=b.new_page(viewport={'width':W,'height':HT},device_scale_factor=s);g.on('pageerror',lambda e:print(k,L,e));g.goto('file://'+f);g.wait_for_timeout(400);g.screenshot(path=d);g.close()
         b.close()
+    if MISS:print('한국어 문구 없음:',MISS)
