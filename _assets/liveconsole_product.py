@@ -5,10 +5,11 @@ import os,sys
 from playwright.sync_api import sync_playwright
 HERE=os.path.dirname(os.path.abspath(__file__));A='file://'+HERE+'/liveconsole-product/';OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/w/out'
 L='en'
-def t(e,j):return e if L=='en' else j
+def t(e,j):return KO.get(e,e) if L=='ko' else e if L=='en' else j
+KO={}  # 한국어 이미지(3·7번)용 문구. 아래 KO.update 참고
 BLUE='#0019ff'
 CSS='''*{box-sizing:border-box;margin:0;padding:0}body{background:#fff;-webkit-font-smoothing:antialiased;color:#1a1a1a}
-html[lang=en] body{font-family:Inter,"Noto Color Emoji"}html[lang=ja] body{font-family:"Noto Sans CJK JP","Noto Color Emoji"}
+html[lang=en] body{font-family:Inter,"Noto Color Emoji"}html[lang=ko] body{font-family:Pretendard,"Noto Color Emoji"}html[lang=ja] body{font-family:"Noto Sans CJK JP","Noto Color Emoji"}
 .abs,.abs2{position:absolute}.panel{position:relative;width:684px;background:#fff}.row{display:flex;align-items:center}
 .tabs{height:42px;padding-left:21px;align-items:flex-end;font-size:17.5px;font-weight:600;color:#666;white-space:nowrap}.tabs>div{padding:0 9px 8px;border-bottom:2px solid #e6e6e6;height:36px;display:flex;align-items:center;gap:5px}.tabs .on{color:#3b78f0;border-color:#3b78f0}
 .pills{padding:8px 14px 0 21px;gap:8px 8px;flex-wrap:wrap;font-size:13.5px;font-weight:600;color:#666}html[lang=ja] .pill{padding:0 14px}.btn{white-space:nowrap}.pill{height:37px;border:1px solid #cfcfcf;border-radius:19px;padding:0 16px;display:flex;align-items:center;gap:6px;background:#fff;white-space:nowrap}.pill.on{background:#333;color:#fff;border-color:#333}.sep{width:1px;height:26px;background:#ddd}
@@ -27,18 +28,27 @@ html[lang=en] body{font-family:Inter,"Noto Color Emoji"}html[lang=ja] body{font-
 .inp{border:1px solid #999;border-radius:5px;height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;background:#fff;white-space:nowrap}.ph{color:#aaa}
 .ft{position:absolute;left:0;right:0;bottom:0;height:68px;background:#fff;border-top:1px solid #e8e8e8;display:flex;justify-content:flex-end;align-items:center;gap:6px;padding:0 17px;font-size:14px;font-weight:600}.ft div{height:43px;min-width:80px;padding:0 14px;border-radius:5px;display:flex;align-items:center;justify-content:center}.ft .p{background:#4169f0;color:#fff}
 .f{position:absolute;left:14px;right:27px;border-bottom:1px solid #e6e6e6;display:flex;align-items:center;gap:7px;white-space:nowrap}.f>b{width:128px;flex:none;margin-left:8px;font-size:11.5px;font-weight:600;white-space:normal;line-height:1.35}.f sup{color:#f04438}.rd{width:17px;height:17px;border-radius:9px;border:1px solid #999;flex:none}.rd.on{border:5.5px solid #3b7bff}'''
+PRE=os.environ.get('PRETENDARD','/tmp/w/n/node_modules/pretendard/dist/public/static/')  # 한국어 글꼴: npm i pretendard
+FONT=''.join(f'@font-face{{font-family:Pretendard;font-weight:{w};src:url("file://{PRE}Pretendard-{n}.otf")}}' for w,n in((400,'Regular'),(500,'Medium'),(600,'SemiBold'),(700,'Bold')))
 def ic(p,s=18,c='#555',w=2):return f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" style="flex:none">{p}</svg>'
 SR='<circle cx="11" cy="11" r="7.5"/><path d="M16.5 16.5L21 21"/>';X_='<path d="M5 5L19 19M19 5L5 19"/>';LI='<rect x="2" y="4" width="5" height="5" rx="1"/><rect x="2" y="15" width="5" height="5" rx="1"/><path d="M11 9H22M11 20H22"/>'
 CAL='<rect x="4" y="5" width="16" height="15" rx="1" fill="#555"/><path d="M8 3V7M16 3V7"/><path d="M5 10.500H19" stroke="#fff"/>';DN='<path d="M4 8H20L12 17Z" fill="#555" stroke="none"/>'
 LK='<path d="M11 5H4V20H19V13M14 3H21V10M10 14L21 3"/>'
 def ck(on=0,z=18):return f'<div class="ck{" on" if on else ""}" style="width:{z}px;height:{z}px">'+(ic('<path d="M5 12L10 17L19 7"/>',z-2,'#fff' if on else '#aaa',3) if on is not None else '')+'</div>'
 def tg(s=''):return f'<div class="tg {s}"><svg viewBox="0 0 25 25"><circle cx="12.500" cy="12.500" r="11.700" fill="#fff" stroke="#3b7bff"/><path d="M7.500 12.800L11 16.200L17.500 9" fill="none" stroke="#3b7bff" stroke-width="2.200"/></svg></div>'
+def won(x):return f'{round(x*1000):,}원' if L=='ko' else t(f'${x:,.2f}',f'¥{round(x*100):,}')
+def img(n):return A+('ko/' if L=='ko' else '')+n+'.png'
+def NK(im,i):  # 브랜드명, 상품명
+    return {'h1':('OUR HOME','천연 소가죽 2인용, 3인용 가정 쇼파'),'h2':('OUR HOME','라운드형 매스 아쿠아텍스 2인용 패브릭 소파'),'h3':('OUR HOME','이지 클린 패브릭 모듈 쇼파'),'h4':('OUR HOME','라운지 구스 아쿠텍스 패브릭 5 color'),'m1':('모비두뷰티','에버레스팅 실크 블러셔 세트(피치)'),'m2':('모비두뷰티','에버레스팅 실크 블러셔 세트(핑크)'),'m3':('모비두뷰티','에버레스팅 실크 UV 파운데이션 팩트'),'c1':('소스라이브','가나슈케이크'),'c2b':('소스라이브','그릭요거트'),'c3':('소스라이브','치즈케이크'),'c4':('소스라이브','다크 초코렛 90%')}[im] if L=='ko' else ('brand',f'item {i}')
 def pr(v,d=0):
-    f=lambda x:t(f'${x:,.2f}',f'¥{round(x*100):,}');return f'<div class="pr"><s>{f(v)}</s><em>{d}%</em><b>{f(v*(100-d)/100)}</b></div>' if d else f'<div class="pr"><b>{f(v)}</b></div>'
+    if isinstance(v,str):return f'<div class="pr" style="left:308px"><b>{v}</b></div>'
+    f=won;return f'<div class="pr"><s>{f(v)}</s><em>{d}%</em><b>{f(v*(100-d)/100)}</b></div>' if d else f'<div class="pr"><b>{f(v)}</b></div>'
 def seg(sold=0):return f'<div class="seg"><span class="{"" if sold else "on"}">{t("On Sale","販売中")}</span><span class="{"on" if sold else ""}">{t("Sold Out","売り切れ")}</span></div>'
-CX=lambda:t((26,93,226,362,424,515,632),(26,93,230,362,428,530,635))
-def item(i,img,v,d,cl,sold=0,now=0,on=0,exp=1,br='brand',nm=None,none=0):
-    c=CX();return f'<div class="it"><div class="c ckc" style="left:{c[0]}px">{ck(None if none else on)}</div><img class="th" src="{A}{img}.png" style="left:62px;top:18px">'+('<div class="now" style="left:54px;top:12px">NOW</div>' if now else '')+f'<div class="nm"><i>{br}</i><br><b>{nm or f"item {i}"}</b></div>{pr(v,d)}<div class="c" style="left:{c[4]}px;color:#999">{cl}</div><div class="c sg" style="left:{c[5]}px">{seg(sold)}</div>'+(f'<div class="c tgc" style="left:{c[6]}px">{tg()}</div>' if exp else '')+'</div>'
+KO.update({'goods':'상품','Total':'총','Search Product Name':'상품명 검색','Link Product':'상품 연결','Group exposure settings':'그룹 노출 설정','Thumbnail':'썸네일','Product Name':'상품명','Price':'가격','Clicks':'클릭수','Sales Status':'판매 상태','Exposure Status':'노출 여부','On Sale':'판매중','Sold Out':'품절','View Details':'상세보기','Sales Price':'판매가','Discount Rate':'할인율','Discounted Price':'할인판매가','Select':'선택','Product ID':'상품 ID','Brand Name':'브랜드명','Product Code':'상품코드','Today':'오늘','1 Week Ago':'1주전','1 Month Ago':'1개월 전','1 Year Ago':'1년 전','All':'전체','Registration Date':'등록일','Select Start Date':'시작일 선택','Select End Date':'종료일 선택','Keywords':'키워드','Please enter a search term.':'검색어를 입력해 주세요.','Reset':'초기화','Search':'검색','Product List':'상품 목록','Cancel':'취소','Save':'저장','Registration Date & Time / Registrant [ID]':'등록일시 /<br>등록자 [ID]','2025-02-17 18:25 / test user [test]':'2025-02-17 18:25 / 모비두1 [mobidoo1]','Account':'계정','Image':'이미지','Link':'링크','Format : JPG, JPEG, PNG / Recommended image size (1:1) : 1000px * 1000px / File size under 10MB':'형식 : JPG, JPEG, PNG / 권장 이미지 사이즈(1:1) : 1000px * 1000px / 용량 10MB 이하','Currency Unit':'화폐단위','USD ($)':'KRW (원)','Product Display Example) $10.00':'상품 표시 예시) 10,000원','Price Information':'가격정보','9.00':'9,000','Enter discount price':'할인판매가 입력','Discount Rate(%)':'할인율(%)','Enter discount rate %':'할인율 % 입력','Product Details':'상품 상세'})
+CX=lambda:(26,93,226,362,436,524,632) if L=='ko' else t((26,93,226,362,424,515,632),(26,93,230,362,428,530,635))
+def item(i,im,v,d,cl,sold=0,now=0,on=0,exp=1,br='brand',nm=None,none=0):
+    c=CX();br,nm=NK(im,i)
+    return f'<div class="it"><div class="c ckc" style="left:{c[0]}px">{ck(None if none else on)}</div><img class="th" src="{img(im)}" style="left:62px;top:18px">'+('<div class="now" style="left:54px;top:12px">NOW</div>' if now else '')+f'<div class="nm"><i>{br}</i><br><b>{nm}</b></div>{pr(v,d)}<div class="c" style="left:{c[4]}px;color:#999">{cl}</div><div class="c sg" style="left:{c[5]}px">{seg(sold)}</div>'+(f'<div class="c tgc" style="left:{c[6]}px">{tg()}</div>' if exp else '')+'</div>'
 SK=[('s1',50,30,'1,234'),('s2',40,25,'862'),('s3',20,10,'543')]
 FU=[('h1',220,50,'1,234'),('h2',50,50,'234'),('h3',100,10,'543'),('h4',99,10,'85')]
 def tabs(a=None,on=2):
@@ -80,11 +90,11 @@ def im2():
     P=lambda x,v:f'<div class="abs" style="left:{x}px;top:240px;transform:translateX(-50%);background:{BLUE};color:#fff;font-weight:700;font-size:24px;border-radius:34px;height:68px;line-height:68px;padding:0 26px;white-space:nowrap">{v}</div>'
     return (1520,1022,1,P(400,t('Tabs and groups not used','タブ・グループ未使用'))+P(1121,t('Using tabs and groups','タブ・グループ使用'))+f'<div class="abs" style="left:58px;top:344px">{panel(tabs([t("goods","商品")],0),bar(),head(),SKI())}</div><div class="abs" style="left:779px;top:344px;height:418px;overflow:hidden">{panel(tabs(),pills(on=0),bar(link=0,grp=0),head(),SKI())}</div>')
 def im3():
-    m=[('m1',91046),('m2',91045),('m3',91044)];rows='';f=lambda x:t(f'${x:,.2f}',f'¥{round(x*100):,}')
+    m=[('m1',91046),('m2',91045),('m3',91044)];rows='';f=won
     C=[29,107,195,337,486,707,884,1031]
     for i,(im,n) in enumerate(m):
         y=246+81*i
-        rows+=f'<div class="abs" style="left:18px;right:20px;top:{y}px;height:81px;border-bottom:1px solid #e4e4e4"></div><div class="abs {"sel" if i==2 else ""}" style="left:{C[0]+6}px;top:{y+32}px">{ck(1 if i==2 else None,17)}</div>'+''.join(f'<div class="abs" style="left:{x}px;top:{y+41}px;transform:translate(-50%,-50%);color:#555;white-space:nowrap">{v}</div>' for x,v in((C[1]+15,n),(C[2]+15,'brand'),(C[5]-40,'-'),(C[7]-3,t('On Sale','販売中'))))+f'<img class="abs" src="{A}{im}.png" style="left:{C[3]-33}px;top:{y+7}px;width:67px;height:67px;border-radius:4px;border:1px solid #ddd"><div class="abs" style="left:{C[3]+50}px;top:{y+15}px;line-height:19px">item {i+1}<div class="btn" style="height:23px;font-size:11px;padding:0 8px;border-color:#999;margin-top:4px;width:max-content">{t("View Details","詳細を見る")}</div></div><div class="abs" style="left:{C[6]-62}px;top:{y+17}px;line-height:15.500px;font-size:11.500px;white-space:nowrap">{t("Sales Price","販売価格")}: <s>{f(100)}</s><br>{t("Discount Rate","割引率")}: 10%<br>{t("Discounted Price","割引販売価格")}: {f(90)}</div>'
+        rows+=f'<div class="abs" style="left:18px;right:20px;top:{y}px;height:81px;border-bottom:1px solid #e4e4e4"></div><div class="abs {"sel" if i==2 else ""}" style="left:{C[0]+6}px;top:{y+32}px">{ck(1 if i==2 else None,17)}</div>'+''.join(f'<div class="abs" style="left:{x}px;top:{y+41}px;transform:translate(-50%,-50%);color:#555;white-space:nowrap">{v}</div>' for x,v in((C[1]+15,n),(C[2]+15,NK(im,i+1)[0]),(C[5]-40,'-'),(C[7]-3,t('On Sale','販売中'))))+f'<img class="abs" src="{img(im)}" style="left:{C[3]-33}px;top:{y+7}px;width:67px;height:67px;border-radius:4px;border:1px solid #ddd"><div class="abs" style="left:{C[3]+50}px;top:{y+15}px;line-height:19px;white-space:nowrap">{NK(im,i+1)[1]}<div class="btn" style="height:23px;font-size:11px;padding:0 8px;border-color:#999;margin-top:4px;width:max-content">{t("View Details","詳細を見る")}</div></div><div class="abs" style="left:{C[6]-62}px;top:{y+17}px;line-height:15.500px;font-size:11.500px;white-space:nowrap">{t("Sales Price","販売価格")}: <s>{f(100)}</s><br>{t("Discount Rate","割引率")}: 10%<br>{t("Discounted Price","割引販売価格")}: {f(90)}</div>'
     H=[(C[0]+14,t('Select','選択')),(C[1]+15,t('Product ID','商品ID')),(C[2]+15,t('Brand Name','ブランド名')),(C[3],t('Thumbnail','サムネイル')),(C[4]+20,t('Product Name','商品名')),(C[5]-40,t('Product Code','商品コード')),(C[6],t('Price','価格')),(C[7]-3,t('Sales Status','販売状況'))]
     dt=lambda v,x:f'<div class="inp ph abs" style="left:{x}px;top:69px;width:136px;font-size:{t(12,11.5)}px">{v}{ic(CAL,15)}</div>'
     seg_=[t('Today','今日'),t('1 Week Ago','1週間前'),t('1 Month Ago','1ヶ月前'),t('1 Year Ago','1年前'),t('All','全体')]
@@ -101,20 +111,20 @@ def im6():
     p='<div class="abs" id="dd" style="background:#fff;border-radius:12px;box-shadow:0 6px 24px #0003;font-size:27px;font-weight:500;padding:32px 40px;z-index:6;white-space:nowrap">'+t('Delete group','グループの削除')+'</div>'
     return big(tabs(),pills(),bar(more=1,sw=t(168,130)),head(),SKI(),blur=1,rings=ring('.pill.all',12,30,pop='.pill.all',zoom=2.08)+ring('.mo',10,24,pop='.mo',zoom=2.08)+p)
 def im7():
-    R=[('c1',12,0,212),('c2b',9,0,431),('c3',8,0,120),('c4',10,20,98)]
+    R=[('c1','이벤트 확인하기' if L=='ko' else 12,0,212),('c2b',9,0,431),('c3',8,0,120),('c4',10,20,98)]
     P=panel(tabs([t('goods','商品')],0),bar(4),head(),''.join(f'<div class="cp" style="height:80px;border-bottom:1px solid #e4e4e4"><div style="margin-top:-9px">{item(i+1,*r,now=i in(1,3),on=int(i in(1,3)))}</div></div>' for i,r in enumerate(R)))
     y=50;F=''
     def f(lab,h,c,req=0,sub=''):
         nonlocal y,F;F+=f'<div class="f" style="top:{y}px;height:{h}px"><b>{lab}{"<sup>*</sup>" if req else ""}{sub}</b>{c}</div>';y+=h
     inp=lambda v,w,c='',cl='':f'<div class="inp {cl}" style="width:{w}px"><span>{v}</span><span class="ph">{c}</span></div>'
-    f(t('Registration Date & Time / Registrant [ID]','登録日時 / 登録者 [ID]'),50,'2025-02-17 18:25 / test user [test]')
-    f(t('Account','アカウント'),40,'test');f(t('Product Code','商品コード'),45,inp('',170,'0/30'));f(t('Brand Name','ブランド名'),45,inp('brand',548,'5/50'),1);f(t('Product Name','商品名'),45,inp('item 2',548,'6/100'),1)
-    f(t('Sales Status','販売状態'),42,f'<i class="rd on"></i>{t("On Sale","販売中")}<i class="rd" style="margin-left:8px"></i>{t("Sold Out","売り切れ")}')
-    F+=f'<div class="f" style="top:{y}px;height:172px;align-items:flex-start;padding-top:12px"><b>{t("Thumbnail","サムネイル")}<sup>*</sup><br><span style="font-weight:400">(1/15)</span></b><div><div class="row" style="gap:7px"><i class="rd on"></i>{t("Image","イメージ")}<i class="rd" style="margin-left:8px"></i>{t("Link","リンク")}<span style="font-size:10.500px;color:#555;margin-left:6px">{t("Format : JPG, JPEG, PNG / Recommended image size (1:1) : 1000px * 1000px / File size under 10MB","形式 : JPG, JPEG, PNG / 推奨画像サイズ(1:1) : 1000px * 1000px / 容量10MB以下")}</span></div><div class="row" style="gap:7px;margin-top:6px"><div style="width:90px;height:124px;border:1px solid #999;border-radius:5px;overflow:hidden;text-align:center"><img src="{A}c2b.png" style="width:88px;height:88px;display:block"><div class="row" style="justify-content:center;gap:12px;height:34px">'+ic('<path d="M8 5V5.100M8 12V12.100M8 19V19.100M15 5V5.100M15 12V12.100M15 19V19.100"/>',15,'#999',3)+ic('<path d="M4 6H20M9 6V3H15V6M6 6L7 21H17L18 6M10 10V17M14 10V17"/>',18,'#333')+f'</div></div><div style="width:90px;height:124px;border:1px solid #999;border-radius:5px;background:#fafafa;display:flex;align-items:center;justify-content:center">{ic("<path d=\'M12 4V20M4 12H20\'/>",15)}</div></div></div></div>';y+=172
+    f(t('Registration Date & Time / Registrant [ID]','登録日時 / 登録者 [ID]'),50,t('2025-02-17 18:25 / test user [test]','2025-02-17 18:25 / test user [test]'))
+    f(t('Account','アカウント'),40,'mobidoo &gt; mobidoo1' if L=='ko' else 'test');f(t('Product Code','商品コード'),45,inp('',170,'0/30'));f(t('Brand Name','ブランド名'),45,inp(NK('c2b',2)[0],548,'5/50'),1);f(t('Product Name','商品名'),45,inp(NK('c2b',2)[1],548,'5/100' if L=='ko' else '6/100'),1)
+    f('판매상태' if L=='ko' else t('Sales Status','販売状態'),42,f'<i class="rd on"></i>{t("On Sale","販売中")}<i class="rd" style="margin-left:8px"></i>{t("Sold Out","売り切れ")}')
+    F+=f'<div class="f" style="top:{y}px;height:172px;align-items:flex-start;padding-top:12px"><b>{t("Thumbnail","サムネイル")}<sup>*</sup><br><span style="font-weight:400">(1/15)</span></b><div><div class="row" style="gap:7px"><i class="rd on"></i>{t("Image","イメージ")}<i class="rd" style="margin-left:8px"></i>{t("Link","リンク")}<span style="font-size:10.500px;color:#555;margin-left:6px">{t("Format : JPG, JPEG, PNG / Recommended image size (1:1) : 1000px * 1000px / File size under 10MB","形式 : JPG, JPEG, PNG / 推奨画像サイズ(1:1) : 1000px * 1000px / 容量10MB以下")}</span></div><div class="row" style="gap:7px;margin-top:6px"><div style="width:90px;height:124px;border:1px solid #999;border-radius:5px;overflow:hidden;text-align:center"><img src="{img("c2b")}" style="width:88px;height:88px;display:block"><div class="row" style="justify-content:center;gap:12px;height:34px">'+ic('<path d="M8 5V5.100M8 12V12.100M8 19V19.100M15 5V5.100M15 12V12.100M15 19V19.100"/>',15,'#999',3)+ic('<path d="M4 6H20M9 6V3H15V6M6 6L7 21H17L18 6M10 10V17M14 10V17"/>',18,'#333')+f'</div></div><div style="width:90px;height:124px;border:1px solid #999;border-radius:5px;background:#fafafa;display:flex;align-items:center;justify-content:center">{ic("<path d=\'M12 4V20M4 12H20\'/>",15)}</div></div></div></div>';y+=172
     f(t('Currency Unit','通貨単位'),46,inp(t('USD ($)','JPY (¥)'),118).replace('<span class="ph"></span>',ic(DN,12))+f'<span class="ph">{t("Product Display Example) $10.00","商品表示例) ¥1,000")}</span>')
     f(t('Price Information','価格情報'),46,inp(t('Price','価格'),86).replace('<span class="ph"></span>',ic(DN,12))+f'<span style="margin-left:8px">{t("Sales Price","販売価格")}</span>'+inp(t('9.00','900'),130)+f'<span class="ck" style="margin-left:14px;width:16px;height:16px"></span>{t("Discounted Price","割引販売価格")}'+inp(f'<span class="ph">{t("Enter discount price","割引販売価格を入力")}</span>',150).replace('background:#fff','')+f'<span style="margin-left:12px">{t("Discount Rate(%)","割引率(%)")}</span>'+inp(f'<span class="ph">{t("Enter discount rate %","割引率%を入力")}</span>',150),1)
     M=f'<div class="card md" style="left:371px;top:256px;width:1109px;height:658px;border-radius:18px;border:2px solid #e2e2e2;z-index:6"><div class="hd" style="height:50px;padding:0 12px">{t("Product Details","商品詳細")}{ic(X_,18)}</div>{F}<div class="ft"><div>{t("Cancel","キャンセル")}</div><div class="p">{t("Save","保存")}</div></div></div>'
-    return (1520,988,1,f'<div class="fr" style="left:40px;top:64px;width:681px;height:446px;border-width:2px;border-radius:8px;box-shadow:0 2px 6px #0002"><div style="zoom:.99">{P}</div></div>{M}'+poly([(243,295),(277,295),(277,615),(361,615)],1520,988,'r')+hand(190,327,46))
+    return (1520,988,1,f'<div class="fr" style="left:40px;top:64px;width:681px;height:446px;border-width:2px;border-radius:8px;box-shadow:0 2px 6px #0002"><div style="zoom:.99">{P}</div></div>{M}'+poly([(253 if L=='ko' else 243,295),(x7:=302 if L=='ko' else 277,295),(x7,615),(361,615)],1520,988,'r')+hand(190,327,46))
 def im8():
     z=1.225;pl=pills([t('All','全体'),t('1-Seater','1人掛け'),'🌺'+t('2-Seater','2人掛け')+'🌺',t('4-Seater','4人掛け'),t('6-Seater','6人掛け'),t('Leather','レザー'),t('Aqua-Tex','アクアテックス'),'🦢'+t('Goose','グース'),t('Allergy Care Premium','アレルギーケア プレミアム')],None)
     P=panel(pl,bar(),head(),''.join(f'<div class="cp r{i}" style="height:84px"><div style="margin-top:-7px">{item(i+1,*r,now=i<2)}</div></div>' for i,r in enumerate(FU)))
@@ -143,10 +153,10 @@ if __name__=='__main__':
     only=[int(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else range(1,12)
     with sync_playwright() as p:
         b=p.chromium.launch()
-        for L in('en','ja'):
+        for L in(sys.argv[3].split(',') if len(sys.argv)>3 else('en','ja')):  # 한국어는 3·7번만: <출력폴더> 3,7 ko
             for n in only:
-                W,H,s,h=globals()[f'im{n}']();f=f'/tmp/lcp_{L}_{n}.html'
-                open(f,'w').write(f'<!doctype html><html lang="{L}"><meta charset="utf-8"><style>{CSS}</style><body data-hand="file://{HERE}/pointer.png">{h}</body></html>')
+                W,H,s,h=globals()[f'im{n}']();s=2 if L=='ko' else s;f=f'/tmp/lcp_{L}_{n}.html'
+                open(f,'w').write(f'<!doctype html><html lang="{L}"><meta charset="utf-8"><style>{FONT if L=="ko" else ""}{CSS}</style><body data-hand="file://{HERE}/pointer.png">{h}</body></html>')
                 g=b.new_page(viewport={'width':W,'height':H},device_scale_factor=s);g.goto('file://'+f);g.evaluate('document.fonts.ready');g.evaluate(JS);g.evaluate(AFTER,[W,H]);g.wait_for_timeout(300)
                 d=f'{OUT}/liveconsole-product/{L}/';os.makedirs(d,exist_ok=True);g.screenshot(path=d+f'{n:02d}.png');g.close()
         b.close()
