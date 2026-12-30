@@ -180,3 +180,5 @@ https://purge.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<�
 | usage-overview (4장 모두 원본 이미지에 글자만 교체. 영어 "일별"은 어드민에 glance로 잘못 나와 Daily로 표기. 4번 차트의 요일은 실제 날짜에 맞게 고침) | 4 | 4 | - | 2026-12-30 |
 | live_dashboard (17장 모두 운영 어드민의 지금 화면 구성과 번역 문구를 기준으로 새로 그림. 숫자·차트·방송 제목은 예시 데이터. 가이드 한국어 원본과 달리 슬롯 배너 클릭수 카드가 있고, 구매인증·퀴즈 참여는 이벤트 참여로 표시) | 17 | 17 | - | 2026-12-30 |
 | live-analysis (18장 모두 운영 어드민의 지금 화면 구성과 번역 문구를 기준으로 새로 그림. 숫자는 live_dashboard 상세 표의 첫 방송과 같은 예시 데이터. 원본 1번 목록과 2번 송출정보는 지금 화면에 맞춤. 그리는 도구: `_assets/live_analysis_images.py`) | 18 | 18 | - | 2026-12-30 |
+| vod-analysis (9장 모두 운영 어드민의 지금 화면 구성과 번역 문구를 기준으로 새로 그림. 숫자는 live_dashboard VOD 상세 표의 첫 줄과 같은 예시 데이터. 1번의 데이터 다운로드 버튼은 테스트 계정에 없어 원본 위치대로 넣음. 그리는 도구: `_assets/vod_analysis_images.py`) | 9 | 9 | - | 2026-12-30 |
+| live-analysis-intro (원본이 움직이는 GIF라 같은 동작의 움직이는 PNG(APNG)로 만듦. 파일 이름은 그대로 01.png. 그리는 도구: `_assets/vod_analysis_images.py intro`) | 1 | 1 | - | 2026-12-30 |
