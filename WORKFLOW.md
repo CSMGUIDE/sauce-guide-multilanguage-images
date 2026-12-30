@@ -158,7 +158,7 @@ https://purge.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<�
 | live-scheduling-media | 7 | 7 | - | 2026-12-03 |
 | live-scheduling-player | 15 | 15 | - | 2026-12-07 |
 | live-scheduling-operations (원본 21번=2번 같은 이미지라 21~24.png=원본 22~25번, 25.png는 사용 안 함. 22.png는 라이브콘솔 블러 처리. 2026-12-29 번호 수정) | 24 | 24 | - | 2026-12-06 |
-| account-setup | 9 | 9 | - | 2026-12-01 |
+| account-setup (2026-12-30 보안 배포로 가이드 이미지가 21장으로 바뀌어 번호를 다시 매김. 3~8번=예전 2~7번, 20번=예전 9번. 나머지는 어드민 번역 문구로 새로 그림) | 21 | 21 | - | 2026-12-30 |
 | live-scheduling-basic | 8 | 8 | - | 2026-12-03 |
 | live-stream-network | 3 | 3 | - | 2026-12-07 |
 | live-stream-pc (OBS·PRISM 화면 포함. 원본 10·18번이 같은 이미지라 18.png=원본 19번, 19.png는 사용 안 함) | 18 | 18 | - | 2026-12-10 |
@@ -175,3 +175,4 @@ https://purge.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<�
 | vod-list (6·7번 카드는 원본 사진에 글자를 새로 씀. 8번은 지금 어드민의 VOD 상세 화면으로 교체. 모아보기 설정 창은 화면에서만 복제) | 8 | 8 | - | 2026-12-30 |
 | vod-upload (3·6번은 원본 플레이어 사진에 글자만 교체. 9번 그룹 칩은 화면에서만 추가. 10번은 지금 어드민의 VOD 목록 화면으로 교체) | 10 | 10 | - | 2026-12-30 |
 | vod-edit (2·3·4·6·9·10번은 vod-upload 2·3·4·5·7·9번과 같은 이미지. 1번 영상 화면은 예시 사진. 5번 흐름도와 8번 안내 화면은 새로 그림) | 10 | 10 | - | 2026-12-30 |
+| access-security (새 페이지. 4장 모두 어드민 번역 문구로 새로 그림. IP는 예시용 주소) | 4 | 4 | - | 2026-12-30 |
