@@ -194,9 +194,10 @@ https://purge.jsdelivr.net/gh/CSMGUIDE/sauce-guide-multilanguage-images@main/<�
 | liveconsole-prompter (7장 모두 새로 그림. 운영 화면을 방송 전과 방송 중에 직접 확인. 2번 바탕은 liveconsole-intro 완성본. 지금 화면에 맞춰 "AI 채팅 분석"·"차트보기" 탭은 뺌. 채팅·메모 내용은 예시. 그리는 도구: `_assets/liveconsole_events.py p1~p7`) | 7 | 7 | - | 2026-12-31 |
 | liveconsole-events (같은 이미지를 한 번만 센 37장 기준. 콘솔 이벤트 창은 새로 그림. 2026-12-31 운영 테스트 방송에서 이벤트 5종의 대기중·진행중·마감·정답/결과 발표·추첨·당첨자 발표·종료 화면을 직접 보고 대조함. 참여 창·참여 완료·당첨 팝업은 방송에서 보지 못해 한국어 원본과 플레이어 번역표로 그림. 플레이어 문구는 실제 번역표를 따르고, 뜻이 틀린 번역만 바르게 고침(도구의 PLY 표). 플레이어 사진은 live-scheduling-event 5·25번 완성본, 그림 조각은 `_assets/liveconsole-events/`. 16번과 22번은 같은 그림, 37번은 live-analysis 3번에 강조 테두리만 추가. 화면에 passivity·division·lottery ticket으로 잘못 나온 문구는 Manual·Category·Lottery로 표기. 그리는 도구: `_assets/liveconsole_events.py e1~e37`. 한국어: `liveconsole_events.py <출력폴더> "" ko`, 문구는 `_assets/liveconsole_events_ko.py`) | 37 | 37 | - | 2026-12-31 |
 | account-overview (계정 구조 그림. 새로 그림. 도구: `_assets/staff_images.py ao`) | 1 | 1 | - | 2026-12-31 |
-| privacy-permission-log (원본 구성대로 새로 그림. 화면은 로그인이 필요해 직접 확인하지 못함. "수정자"의 일본어 修飾子는 修正者로 표기. 도구: `staff_images.py pl`) | 1 | 1 | - | 2026-12-31 |
+| privacy-permission-log (원본 구성대로 새로 그리고 스테이지 화면과 대조함. "수정자"의 일본어 修飾子는 修正者로 표기. 도구: `staff_images.py pl`) | 1 | 1 | - | 2026-12-31 |
 | staff-live (방송 전 라이브콘솔 화면을 콘솔 번역 문구로 새로 그림. 플레이어 안 문구는 Claude가 번역. 도구: `staff_images.py sl`) | 1 | 1 | - | 2026-12-31 |
 | ai (원본 사진에 글자만 교체. 글자를 지운 바탕은 `_assets/staff/ai_blank.png`. 도구: `staff_images.py ai`) | 1 | 1 | - | 2026-12-31 |
-| staff-role (10장 모두 새로 그림. 문구는 스테이지 번역 파일 기준, 화면은 로그인이 필요해 직접 확인하지 못함. 4번은 staff-live 1번과 같은 그림. 이름·메일은 예시. 도구: `staff_images.py r1~r10`) | 10 | 10 | - | 2026-12-31 |
+| staff-role (10장 모두 새로 그림. 문구는 스테이지 번역 파일 기준. 5~8번은 지금 화면과 같고, 9번은 지금 계정 화면 구성으로 그림. 10번은 지금 예정된 라이브 화면에서 스탭에게 숨겨지는 것(담당자 검색, 상태 변경·삭제·편성 버튼, 편성표 복사)을 어드민 코드로 확인해 그림. 사용/미사용은 화면대로 Active / Inactive. 한국어 9·10번도 새로 만듦. 4번은 staff-live 1번과 같은 그림. 이름·메일은 예시. 도구: `staff_images.py r1~r10`) | 10 | 10 | - | 2026-12-31 |
+| staff-guide (1·2·3·5·25·28번은 `staff_images.py g1,g2,g3,g5,g25,g28`로 새로 그림. 나머지 22장은 live-operation-information·webhard·staff-role 이미지를 다시 씀: `staff_guide_compose.py`. 2번은 메일·로그인 화면을 완성본에서 가져와 합침) | 28 | 28 | - | 2026-12-31 |
 
 - 한국어 이미지 7장(liveconsole-insert 2·3, liveconsole-coupon 2·6, liveconsole-event-reward 1·4·6)도 지금 화면으로 새로 만듦 (2026-12-30). 다시 그리기: `python3 _assets/liveconsole_panels.py <출력폴더> i2,i3,c2,c6,e1,e4,e6 ko` (Pretendard 글꼴 필요). 한국어 이미지를 가이드에서 교체한 뒤에는 그 페이지의 `syncRepoImages`를 실행
